@@ -12,8 +12,22 @@ pub struct CourseListRow {
 	pub clear_people: Option<i64>,
 }
 
-#[derive(FromRow)]
+#[derive(FromRow, serde::Serialize)]
+pub struct CourseIndexRow {
+	pub course_id: i64,
+	pub title: Option<String>,
+	pub category: Option<String>,
+	pub keys: Option<String>,
+	pub hash: Option<String>,
+	pub course_type: Option<i64>,
+	#[sqlx(json)]
+	pub stage_md5s: Vec<Option<String>>,
+}
+
+#[derive(FromRow, serde::Serialize)]
 pub struct CourseDetailRow {
+	pub course_id: i64,
+	pub course_type: Option<i64>,
 	pub title: Option<String>,
 	pub category: Option<String>,
 	pub creator_id: Option<i64>,
@@ -31,14 +45,15 @@ pub struct CourseDetailRow {
 	pub hash: Option<String>,
 }
 
-#[derive(FromRow)]
+#[derive(FromRow, serde::Serialize)]
 pub struct CourseStageRow {
 	pub stage: i64,
+	pub bmsid: Option<i64>,
 	pub label: Option<String>,
 	pub md5: Option<String>,
 }
 
-#[derive(FromRow)]
+#[derive(FromRow, serde::Serialize)]
 pub struct CourseRankingRow {
 	pub rank: i64,
 	pub player_id: i64,
@@ -56,10 +71,10 @@ pub struct CourseRankingRow {
 	pub good: Option<i64>,
 	pub bad: Option<i64>,
 	pub poor: Option<i64>,
-	pub option_1: Option<String>,
-	pub option_2: Option<String>,
-	pub option_3: Option<String>,
-	pub option_4: Option<String>,
+	pub option_1: String,
+	pub option_2: String,
+	pub option_3: String,
+	pub option_4: String,
 	pub input: Option<String>,
 	pub client: Option<String>,
 	pub note: Option<String>,

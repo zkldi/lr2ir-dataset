@@ -7,7 +7,7 @@ use crate::models::{
 	ChartDetailRow, ChartListItem, ChartListRow, ChartMeta, ChartTableMembership, ChartTableRow,
 	PbDbRow, PbEntry,
 };
-use crate::query::{total_pages, ChartQuery, ListQuery, PER_PAGE};
+use crate::query::{total_pages, LeaderboardQuery, ListQuery, PER_PAGE};
 use crate::response::{bad_request, not_found, render};
 use crate::state::AppState;
 use crate::templates::{ChartTemplate, ChartsTemplate};
@@ -169,7 +169,7 @@ async fn fetch_chart_detail(
 pub async fn chart_detail(
 	State(state): State<AppState>,
 	Path(md5): Path<String>,
-	query: Result<Query<ChartQuery>, QueryRejection>,
+	query: Result<Query<LeaderboardQuery>, QueryRejection>,
 ) -> impl IntoResponse {
 	let Query(params) = match query {
 		Ok(q) => q,
@@ -335,7 +335,7 @@ pub async fn chart_by_bmsid(
 pub async fn chart_detail_json(
 	State(state): State<AppState>,
 	Path(md5): Path<String>,
-	query: Result<Query<ChartQuery>, QueryRejection>,
+	query: Result<Query<LeaderboardQuery>, QueryRejection>,
 ) -> impl IntoResponse {
 	let Query(params) = match query {
 		Ok(q) => q,

@@ -9,11 +9,16 @@ pub struct ListQuery {
 }
 
 #[derive(Deserialize, Debug)]
-pub struct ChartQuery {
+pub struct LeaderboardQuery {
 	#[serde(default = "one")]
 	pub page: u32,
 	/// Optional input-device filter, e.g. `BM` or `KB`.
 	pub input: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct CourseIndexQuery {
+	pub stage_md5s: Option<String>,
 }
 
 fn one() -> u32 {

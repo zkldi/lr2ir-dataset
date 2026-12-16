@@ -7,8 +7,9 @@ use crate::cli::ServeArgs;
 use crate::fts::ensure_fts;
 use crate::handlers::{
 	bbs_list, chart_by_bmsid, chart_detail, chart_detail_json, charts_list, course_detail,
-	courses_list, ghost_download, handle_not_found, index, player_detail, player_table_level,
-	player_table_summary, players_list, table_detail, table_level, tables_list,
+	course_detail_json, courses_list, courses_list_json, fetch_course_index, ghost_download,
+	handle_not_found, index, player_detail, player_table_level, player_table_summary, players_list,
+	table_detail, table_level, tables_list,
 };
 use crate::site_stats::ensure_site_stats;
 use crate::state::AppState;
@@ -61,11 +62,17 @@ pub async fn serve(args: ServeArgs) -> Result<()> {
 	};
 
 	let stats = Arc::new(ensure_site_stats(&pool).await.context("load site stats")?);
+	let course_index = Arc::new(
+		fetch_course_index(&pool)
+			.await
+			.context("load course index")?,
+	);
 
 	let state = AppState {
 		db: Arc::new(pool),
 		tableinfo,
 		stats,
+		course_index,
 	};
 
 	let app = Router::new()
@@ -74,6 +81,8 @@ pub async fn serve(args: ServeArgs) -> Result<()> {
 		.route("/charts/{md5}", get(chart_detail))
 		.route("/chartsbmsid/{bmsid}", get(chart_by_bmsid))
 		.route("/api/charts/{md5}", get(chart_detail_json))
+		.route("/api/courses", get(courses_list_json))
+		.route("/api/courses/{id}", get(course_detail_json))
 		.route("/players", get(players_list))
 		.route(
 			"/players/{player_id}/tables/{table_id}",
