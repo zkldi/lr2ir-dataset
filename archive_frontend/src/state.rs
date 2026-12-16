@@ -1,6 +1,8 @@
 use sqlx::SqlitePool;
 use std::sync::Arc;
 
+use crate::models::CourseIndexRow;
+
 #[derive(Clone)]
 pub struct SiteStats {
 	pub charts: i64,
@@ -15,4 +17,5 @@ pub struct AppState {
 	pub db: Arc<SqlitePool>,
 	pub tableinfo: Option<Arc<SqlitePool>>,
 	pub stats: Arc<SiteStats>,
+	pub course_index: Arc<Vec<CourseIndexRow>>,
 }

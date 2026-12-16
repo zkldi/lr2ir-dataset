@@ -75,6 +75,10 @@
 			and <code>?input=BM</code> to filter on input type.
 			<br />
 			Like this: <a href="/api/charts/f8dcdfe070630bbb365323c662561a1a?page=2&input=KB">/api/charts/f8dcdfe070630bbb365323c662561a1a?page=2&input=KB</a>
+			<br />
+			<a href="/api/courses"><code>/api/courses</code></a> lists course IDs and stage MD5s.
+			Add <code>?stage_md5s=MD5,MD5,...</code> to match the exact stage sequence.
+			Use <code>/api/courses/{id}</code> to fetch course scores. It allows the same parameters as the <code>/api/charts/{md5}</code> endpoint.
 		</td>
 	</tr>
 </table>
